@@ -13,6 +13,8 @@ The main use-cases for these utilities are:
 * Management of telemetry on a High Altitude Balloon Chase-Car PC
 * Headless reception of Mission Control Payload telemetry using a Raspberry Pi.
 
+All the applications mentioned within this documentation are provided as Python scripts (within the `apps` directory), which are (mostly) cross-platform.
+
 Related repositories include [radiosonde_auto_rx](https://github.com/projecthorus/radiosonde_auto_rx) (a source of payload telemetry data, in this case from radiosondes), and [OziPlotter](https://github.com/projecthorus/oziplotter) (for offline mapping of payload positions).
 
 ## Data Flow Overview
@@ -65,7 +67,7 @@ By default, FldigiBridge outputs data to UDP port 55683, which is a default sett
 ## Data Selection - OziMux
 ![OziMux Screenshot](https://raw.githubusercontent.com/projecthorus/oziplotter/master/doc/images/ozimux.jpg)
 
-The OziMux application allows observation and selection of telemetry from the data sources mentioned above. The telemetry data, and age of that data, is displayed on a GUI (shown above). Based on the operators determination of the quality of the provided data, a source can be selected. The telemetry data is then passed onwards to [OziPlotter](https://github.com/projecthorus/oziplotter) for display on a map.
+The OziMux application allows observation and selection of telemetry from the data sources mentioned above. The telemetry data, and age of that data, is displayed on a GUI (shown above). Based on the operators determination of the quality of the provided data (i.e. regularity, non-glitchy position info), a source can be selected. The telemetry data is then passed onwards to [OziPlotter](https://github.com/projecthorus/oziplotter) for display on a map.
 
 OziMux requires a configuration file to setup the input and output UDP ports. Refer to the [Configuration](https://github.com/projecthorus/horus_utils/wiki/Configuration) page for further information.
 
