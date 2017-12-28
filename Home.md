@@ -13,14 +13,16 @@ The main use-cases for these utilities are:
 * Management of telemetry on a High Altitude Balloon Chase-Car PC
 * Headless reception of Mission Control Payload telemetry using a Raspberry Pi.
 
+Related repositories include [radiosonde_auto_rx](https://github.com/projecthorus/radiosonde_auto_rx) (a source of payload telemetry data, in this case from radiosondes), and [OziPlotter](https://github.com/projecthorus/oziplotter) (for offline mapping of payload positions).
+
 ## Data Flow Overview
 ![Data Flows between Horus Utilities](https://github.com/projecthorus/horus_utils/raw/master/doc/data_flows.png)
 
-The above figure shows the interactions between the various Horus Utilities. Dashed arrows represent 'broadcast' messages, available to any application on the local network, and continuous lines represent 'targeted' inter-process messages.
+The above figure shows the interactions between the various Horus Utilities, and other applications. Dashed arrows represent broadcast UDP messages, available to any application on the local network, and continuous lines represent 'targeted' inter-process messages, either via TCP or UDP.
 
 At a high level, data flow is from a 'Data (telemetry) Source' (i.e. [dl-fldigi](https://ukhas.org.uk/projects:dl-fldigi), [radiosonde_auto_rx](https://github.com/projecthorus/radiosonde_auto_rx), or LoRaUDPServer), through a 'Data Processing' application, and finally to data selection & mapping ([OziPlotter](https://github.com/projecthorus/oziplotter)).
 
-Telemetry from multiple data sources can be fed into OziMux (OziPlotter Multiplexer), and a data source selected by the operator for mapping. There are also a number of 'sidecar' applications which allow display and use of the telemetry data in various ways.
+Telemetry from multiple data sources can be fed into OziMux (OziPlotter Multiplexer), and a data source selected by the operator for mapping. There are also a number of 'sidecar' applications which allow display and use of the telemetry data in other ways (i.e. to point an az/el rotator).
 
 The next few sections will discuss the various data sources, data processing, and sidecar applications.
 
@@ -28,19 +30,45 @@ The next few sections will discuss the various data sources, data processing, an
 Data Source applications collect payload telemetry data, usually via a radio receiver, and pass it on to a processing application.
 
 ### dl-fldigi
+[dl-fldigi](https://ukhas.org.uk/projects:dl-fldigi) is a fork of the fldigi 'fast light digital modem', which supports many common amateur radio data modes. In the context of high-altitude ballooning, it is used to receive ['UKHAS Standard'](https://ukhas.org.uk/communication:protocol) format telemetry from balloon payloads, usually using 50 or 100-baud RTTY modulation. Refer to the [UKHAS Tracking Guide](https://ukhas.org.uk/guides:tracking_guide) for detailed information on how to configure dl-fldigi
+
+dl-fldigi provides a TCP interface on port 7322 where all demodulated data can be accessed for further processing. FldigiBridge (see below) performs this function.
 
 ### radiosonde_auto_rx
+[radiosonde_auto_rx](https://github.com/projecthorus/radiosonde_auto_rx) provides software which automatically scans for radio signals, and decodes telemetry from [Meteorological Radiosondes](https://en.wikipedia.org/wiki/Radiosonde). These are essentially 'free' balloon launches, which provide great practice for a hobbyist high altitude balloon launch. 
+
+This software is intended to be run on a Raspberry Pi, and so must be connected to the same local network as the other Horus utilities to be able to supply telemetry.
+
+Refer to the [radiosonde_auto_rx documentation](https://github.com/projecthorus/radiosonde_auto_rx/wiki) for information on use and configuration of this software. Take particular note of the ['Sending payload data to OziPlotter / OziMux'](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings#sending-payload-data-to-oziplotter--ozimux) section of the Configuration Settings documentation page. 
 
 ### LoRaUDPServer
 
 
 ## Data Processing
+Telemetry information from some of the above data sources can require additional processing before it is in a format for passing onwards for selection & display.
 
-### FldigiBridge
+### FldigiBridge (processing of data from dl-dldigi)
+FldigiBridge is a GUI application which connects to dl-fldigi (see above), and listens for telemetry in the [UKHAS standard format](https://ukhas.org.uk/communication:protocol). 
 
-### HorusGroundStation
+The telemetry string must use a CRC16 checksum, and have the following first format:
+* `$$CALLSIGN,sentence_id,time,latitude,longitude,altitude,other_data_here*CRC16\n`
+
+FldigiBridge cares not what modulation scheme (RTTY, or otherwise) your payload is using - it just reads the decoded data out of dl-fldigi via a TCP connection. Time/latitude/longitude/altitude are extracted and passed on if the checksum is valid.
+
+By default, FldigiBridge outputs data to UDP port 55683, which is a default setting within OziMux.
+
+![Fldigi Bridge Screenshot](https://raw.githubusercontent.com/projecthorus/oziplotter/master/doc/images/fldigibridge.jpg)
+
+### HorusGroundStation (Processing of data from LoRaUDPServer)
 
 
 ## Data Selection - OziMux
+![OziMux Screenshot](https://raw.githubusercontent.com/projecthorus/oziplotter/master/doc/images/ozimux.jpg)
 
-## Mapping - OziPlotter
+The OziMux application allows observation and selection of telemetry from the data sources mentioned above. The telemetry data, and age of that data, is displayed on a GUI (shown above). Based on the operators determination of the quality of the provided data, a source can be selected. The telemetry data is then passed onwards to [OziPlotter](https://github.com/projecthorus/oziplotter) for display on a map.
+
+OziMux requires a configuration file to setup the input and output UDP ports. Refer to the [Configuration](https://github.com/projecthorus/horus_utils/wiki/Configuration) page for further information.
+
+## Mapping/GIS - OziPlotter
+OziPlotter is an interface between [Project Horus's](www.areg.org.au/archives/category/activities/project-horus) [Ground Station](https://github.com/projecthorus/horus_utils) receiver utilities and the [OziExplorer](http://www.oziexplorer.com/au/) mapping software.
+Refer to the [OziPlotter documentation](https://github.com/projecthorus/oziplotter) for further information
