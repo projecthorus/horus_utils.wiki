@@ -32,7 +32,7 @@ The next few sections will discuss the various data sources, data processing, an
 Data Source applications collect payload telemetry data, usually via a radio receiver, and pass it on to a processing application.
 
 ### dl-fldigi
-[dl-fldigi](https://ukhas.org.uk/projects:dl-fldigi) is a fork of the fldigi 'fast light digital modem', which supports many common amateur radio data modes. In the context of high-altitude ballooning, it is used to receive ['UKHAS Standard'](https://ukhas.org.uk/communication:protocol) format telemetry from balloon payloads, usually using 50 or 100-baud RTTY modulation. Refer to the [UKHAS Tracking Guide](https://ukhas.org.uk/guides:tracking_guide) for detailed information on how to configure dl-fldigi
+[dl-fldigi](https://ukhas.org.uk/projects:dl-fldigi) is the [UKHAS](https://ukhas.org.uk/) fork of the fldigi 'fast light digital modem', which supports many common amateur radio data modes. In the context of high-altitude ballooning, it is used to receive ['UKHAS Standard'](https://ukhas.org.uk/communication:protocol) format telemetry from balloon payloads, usually using 50 or 100-baud RTTY modulation. Refer to the [UKHAS Tracking Guide](https://ukhas.org.uk/guides:tracking_guide) for detailed information on how to configure dl-fldigi
 
 dl-fldigi provides a TCP interface on port 7322 where all demodulated data can be accessed for further processing. FldigiBridge (see below) performs this function.
 
@@ -44,7 +44,7 @@ This software is intended to be run on a Raspberry Pi, and so must be connected 
 Refer to the [radiosonde_auto_rx documentation](https://github.com/projecthorus/radiosonde_auto_rx/wiki) for information on use and configuration of this software. Take particular note of the ['Sending payload data to OziPlotter / OziMux'](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings#sending-payload-data-to-oziplotter--ozimux) section of the Configuration Settings documentation page. 
 
 ### LoRaUDPServer
-
+TBD
 
 ## Data Processing
 Telemetry information from some of the above data sources can require additional processing before it is in a format for passing onwards for selection & display.
@@ -62,7 +62,8 @@ By default, FldigiBridge outputs data to UDP port 55683, which is a default sett
 ![Fldigi Bridge Screenshot](https://raw.githubusercontent.com/projecthorus/oziplotter/master/doc/images/fldigibridge.jpg)
 
 ### HorusGroundStation (Processing of data from LoRaUDPServer)
-
+TBD
+![HorusGroundStation Screenshot](https://raw.githubusercontent.com/projecthorus/oziplotter/master/doc/images/horusgroundstation.jpg)
 
 ## Data Selection - OziMux
 ![OziMux Screenshot](https://raw.githubusercontent.com/projecthorus/oziplotter/master/doc/images/ozimux.jpg)
