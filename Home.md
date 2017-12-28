@@ -26,6 +26,8 @@ At a high level, data flow is from a 'Data (telemetry) Source' (i.e. [dl-fldigi]
 
 Telemetry from multiple data sources can be fed into OziMux (OziPlotter Multiplexer), and a data source selected by the operator for mapping. There are also a number of 'sidecar' applications which allow display and use of the telemetry data in other ways (i.e. to point an az/el rotator).
 
+The various applications shown in the above diagram are often split between multiple computers, usually a result of hardware interface limitations. For example the LoRaUDPServer application runs on a Raspberry Pi, and communicates with a LoRa Modem via a SPI bus. The data processing and mapping applications are generally run on a Laptop, or some kind of Car PC.
+
 The next few sections will discuss the various data sources, data processing, and sidecar applications.
 
 ## Data Sources
@@ -70,8 +72,20 @@ TBD
 
 The OziMux application allows observation and selection of telemetry from the data sources mentioned above. The telemetry data, and age of that data, is displayed on a GUI (shown above). Based on the operators determination of the quality of the provided data (i.e. regularity, non-glitchy position info), a source can be selected. The telemetry data is then passed onwards to [OziPlotter](https://github.com/projecthorus/oziplotter) for display on a map.
 
+OziMux also produces a 'Payload Summary' message, sent into the local network via UDP broadcast. This message is a JSON blob providing the basic telemetry information, and is intended to be used by the various Side-Car applications mentioned below.
+
 OziMux requires a configuration file to setup the input and output UDP ports. Refer to the [Configuration](https://github.com/projecthorus/horus_utils/wiki/Configuration) page for further information.
 
 ## Mapping/GIS - OziPlotter
 OziPlotter is an interface between [Project Horus's](www.areg.org.au/archives/category/activities/project-horus) [Ground Station](https://github.com/projecthorus/horus_utils) receiver utilities and the [OziExplorer](http://www.oziexplorer.com/au/) mapping software.
 Refer to the [OziPlotter documentation](https://github.com/projecthorus/oziplotter) for further information
+
+## SideCar Applications
+These applications operate alongside the source->processing->mapping data flow mentioned above, and perform other useful functions. Most of them depend on the 'Payload Summary' UDP messages emitted by OziMux.
+
+### SummaryGUI
+
+### ChaseTracker
+
+### RotatorGUI
+
