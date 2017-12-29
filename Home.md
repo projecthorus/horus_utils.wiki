@@ -86,8 +86,17 @@ Refer to the [OziPlotter documentation](https://github.com/projecthorus/oziplott
 These applications operate alongside the source->processing->mapping data flow mentioned above, and perform other useful functions. Most of them depend on the 'Payload Summary' UDP messages emitted by OziMux.
 
 ### SummaryGUI
+SummaryGUI provides a 'quick-look' of the basic payload telemetry (altitude, speed, ascent rate), and if chase-car GPS data is available (see ChaseTracker below), will show the payload's position relative to the chase car. This application acts upon and requires 'Payload Summary' broadcast UDP messages, as emitted by OziMux.
 
-### ChaseTracker
+During high-altitude balloon chases, I usually have this open and at the bottom-right of the chase-car screen, as can be seen in [this screenshot](https://raw.githubusercontent.com/projecthorus/oziplotter/master/doc/images/sonde_chase.jpg).
+
+### ChaseTracker / ChaseCar_NoGUI
+ChaseTracker is used to upload the position of a balloon chase-car to the Habitat Tracker, so it appears on the map. It also sends a 'GPS' broadcast UDP message into the local network on port 55672, which is used by SummaryGUI and RotatorGUI.
+
+It requires a serial (or USB-Serial) connected GPS unit, which must be configured in [defaults.cfg](https://github.com/projecthorus/horus_utils/wiki/2.-Configuration#gps---gps-settings).
+
+There is also a no-GUI version (ChaseTracker_NoGUI), suitable for running [headless on a Raspberry Pi](https://github.com/projecthorus/horus_utils/wiki/3.-Headless-Raspberry-Pi-Operation).
 
 ### RotatorGUI
-
+RotatorGUI uses the 'Payload Summary' and 'GPS' messages emitted by OziMux and ChaseTracker (see above) to determine the azimuth and elevation to a balloon payload, which can then be sent on to an azimuth/elevation rotator controller.
+Refer to the [Rotator Settings](https://github.com/projecthorus/horus_utils/wiki/2.-Configuration#rotator---rotator-settings) documentation on how to configure this. 
