@@ -46,7 +46,8 @@ This software is intended to be run on a Raspberry Pi, and so must be connected 
 Refer to the [radiosonde_auto_rx documentation](https://github.com/projecthorus/radiosonde_auto_rx/wiki) for information on use and configuration of this software. Take particular note of the ['Sending payload data to OziPlotter / OziMux'](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Configuration-Settings#sending-payload-data-to-oziplotter--ozimux) section of the Configuration Settings documentation page. 
 
 ### LoRaUDPServer
-TBD
+LoRaUDPServer is used to communicate with the Project Horus Mission Control payload, and provides an interface between a HopeRF RFM98W LoRa Module and the local network. This is intended to be run on a Raspberry Pi, with an [UpuTronics LoRa Expansion Board](https://store.uputronics.com/index.php?route=product/product&path=61&product_id=68). Communication to/from LoRaUDPServer is via broadcast UDP packets on port 55672, with the packet formats detailed [here](https://github.com/projecthorus/horus_utils/blob/master/apps/LoRaUDPServer.py#L30).
+Further processing & display of traffic from LoRaUDPServer is performed by HorusGroundStation (see below).
 
 ## Data Processing
 Telemetry information from some of the above data sources can require additional processing before it is in a format for passing onwards for selection & display.
@@ -64,8 +65,9 @@ By default, FldigiBridge outputs data to UDP port 55683, which is a default sett
 ![Fldigi Bridge Screenshot](https://raw.githubusercontent.com/projecthorus/oziplotter/master/doc/images/fldigibridge.jpg)
 
 ### HorusGroundStation (Processing of data from LoRaUDPServer)
-TBD
 ![HorusGroundStation Screenshot](https://raw.githubusercontent.com/projecthorus/oziplotter/master/doc/images/horusgroundstation.jpg)
+
+HorusGroundStation is the 'control centre' for the Project Horus Mission Control payload. It displays telemetry data, and allows transmission of command & control packets to the payload, via LoRaUDPServer. 
 
 ## Data Selection - OziMux
 ![OziMux Screenshot](https://raw.githubusercontent.com/projecthorus/oziplotter/master/doc/images/ozimux.jpg)
