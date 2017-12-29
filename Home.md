@@ -94,6 +94,7 @@ During high-altitude balloon chases, I usually have this open and at the bottom-
 
 ### ChaseTracker / ChaseCar_NoGUI
 ![ChaseTracker Screenshot](https://raw.githubusercontent.com/projecthorus/horus_utils/master/doc/chasetracker.png)
+
 ChaseTracker is used to upload the position of a balloon chase-car to the Habitat Tracker, so it appears on the map. It also sends a 'GPS' broadcast UDP message into the local network on port 55672, which is used by SummaryGUI and RotatorGUI.
 
 It requires a serial (or USB-Serial) connected GPS unit, which must be configured in [defaults.cfg](https://github.com/projecthorus/horus_utils/wiki/2.-Configuration#gps---gps-settings).
