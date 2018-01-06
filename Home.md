@@ -40,6 +40,7 @@ dl-fldigi provides a TCP interface on port 7322 where all demodulated data can b
 
 ### Habitat Bridge
 ![Habitat Bridge GUI](https://github.com/projecthorus/horus_utils/raw/master/doc/habitat_bridge.png)
+
 The 'Habitat Bridge' application allows gathering of data from the [Habitat/Habhub online tracker](https://tracker.habhub.org/). This acts as a useful backup to local receivers, and allows leverage of the 'distributed listener' receiver network.
 
 To use this application, click the 'Update' button to refresh the list of currently active payloads. Select the payload, and the application will start polling Habitat for position data. Once you see position updates, tick the 'Enable' checkbox to push data into OziMux (see below).
