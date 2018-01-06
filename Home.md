@@ -38,6 +38,12 @@ Data Source applications collect payload telemetry data, usually via a radio rec
 
 dl-fldigi provides a TCP interface on port 7322 where all demodulated data can be accessed for further processing. FldigiBridge (see below) performs this function.
 
+### Habitat Bridge
+![Habitat Bridge GUI](https://github.com/projecthorus/horus_utils/raw/master/doc/habitat_bridge.png)
+The 'Habitat Bridge' application allows gathering of data from the [Habitat/Habhub online tracker](https://tracker.habhub.org/). This acts as a useful backup to local receivers, and allows leverage of the 'distributed listener' receiver network.
+
+To use this application, click the 'Update' button to refresh the list of currently active payloads. Select the payload, and the application will start polling Habitat for position data. Once you see position updates, tick the 'Enable' checkbox to push data into OziMux (see below).
+
 ### radiosonde_auto_rx
 [radiosonde_auto_rx](https://github.com/projecthorus/radiosonde_auto_rx) provides software which automatically scans for radio signals, and decodes telemetry from [Meteorological Radiosondes](https://en.wikipedia.org/wiki/Radiosonde). These are essentially 'free' balloon launches, which provide great practice for a hobbyist high altitude balloon launch. 
 
