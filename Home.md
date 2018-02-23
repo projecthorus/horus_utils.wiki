@@ -61,17 +61,17 @@ The TelemetryUploader script is a counterpart to LoRaUDPServer, and uploads payl
 ## Data Processing
 Telemetry information from some of the above data sources can require additional processing before it is in a format for passing onwards for selection & display.
 
-### FldigiBridge (processing of data from dl-dldigi)
-FldigiBridge is a GUI application which connects to dl-fldigi (see above), and listens for telemetry in the [UKHAS standard format](https://ukhas.org.uk/communication:protocol). 
+### FldigiBridge (processing of data from dl-fldigi)
+![Fldigi Bridge Screenshot](https://raw.githubusercontent.com/projecthorus/horus_utils/master/doc/fldigibridge.png)
+
+FldigiBridge is a GUI application which connects to dl-fldigi or fldigi (see above), and listens for telemetry in the [UKHAS standard format](https://ukhas.org.uk/communication:protocol). 
 
 The telemetry string must use a CRC16 checksum, and have the following first format:
 * `$$CALLSIGN,sentence_id,time,latitude,longitude,altitude,other_data_here*CRC16\n`
 
-FldigiBridge cares not what modulation scheme (RTTY, or otherwise) your payload is using - it just reads the decoded data out of dl-fldigi via a TCP connection. Time/latitude/longitude/altitude are extracted and passed on if the checksum is valid.
+FldigiBridge cares not what modulation scheme (RTTY, or otherwise) your payload is using - it just reads the decoded data out of dl-fldigi via a TCP connection. Time/latitude/longitude/altitude are extracted and passed on if the checksum is valid. By default, FldigiBridge outputs data to UDP:localhost:55683, which is one of the default settings within OziMux. This can be changed using the `--output_host` and `--output_port` command-line options. Refer to the command-line help (`python FldigiBridge.py --help`) for more information.
 
-By default, FldigiBridge outputs data to UDP port 55683, which is a default setting within OziMux.
-
-![Fldigi Bridge Screenshot](https://raw.githubusercontent.com/projecthorus/oziplotter/master/doc/images/fldigibridge.jpg)
+Optionally, FldigiBridge can also upload telemetry sentences to the Habitat database. This is useful if you are using 'mainline' Fldigi, instead of dl-fldigi. Just set the user callsign (either in the text box, or in defaults.cfg), and tick the 'enable' checkbox. 
 
 ### HorusGroundStation (Processing of data from LoRaUDPServer)
 ![HorusGroundStation Screenshot](https://raw.githubusercontent.com/projecthorus/oziplotter/master/doc/images/horusgroundstation.jpg)
