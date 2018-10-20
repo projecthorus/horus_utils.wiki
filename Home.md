@@ -88,12 +88,13 @@ OziMux also produces a 'Payload Summary' message, sent into the local network vi
 OziMux requires a configuration file to setup the input and output UDP ports. Refer to the [Configuration](https://github.com/projecthorus/horus_utils/wiki/Configuration) page for further information.
 
 ## Mapping/GIS
+### ChaseMapper
+[ChaseMapper](https://github.com/projecthorus/chasemapper) is a new browser-based mapping application designed to be a cross-platform replacement for OziExplorer / OziPlotter (see below). It can accept the same data inputs as OziPlotter.
+
 ### OziPlotter
 OziPlotter is an interface between [Project Horus's](www.areg.org.au/archives/category/activities/project-horus) [Ground Station](https://github.com/projecthorus/horus_utils) receiver utilities and the [OziExplorer](http://www.oziexplorer.com/au/) mapping software.
-Refer to the [OziPlotter documentation](https://github.com/projecthorus/oziplotter) for further information
+Refer to the [OziPlotter documentation](https://github.com/projecthorus/oziplotter) for further information.
 
-### KML Server
-The [KML Server](https://github.com/projecthorus/horus_utils/tree/master/apps/kml_chase) is an in-development script that provides a live KML file showing payload/chase-car positions, with optional live predictions. Information about this is [available here](https://github.com/projecthorus/horus_utils/tree/master/apps/kml_chase).
 
 ## SideCar Applications
 These applications operate alongside the source->processing->mapping data flow mentioned above, and perform other useful functions.
